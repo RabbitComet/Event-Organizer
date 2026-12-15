@@ -14,7 +14,7 @@ export default function ParticipantForm({ initial, onSave, submitLabel }) {
     onSave({
       name: v.name.trim(),
       email: v.email.trim(),
-      eventId: Number(v.eventId),
+      eventId: v.eventId,
       status: v.status,
     })
   );

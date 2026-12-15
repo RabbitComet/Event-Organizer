@@ -12,7 +12,7 @@ export default function EventFormPage() {
   if (status === "loading") return <Loading />;
   if (status === "error") return <ErrorBox message={error} onRetry={reload} />;
 
-  const existing = isEdit ? events.find((e) => e.id === Number(id)) : null;
+  const existing = isEdit ? events.find((e) => e.id === id) : null;
   if (isEdit && !existing) {
     return <Empty title="Event not found"><Link to="/">Back to events</Link></Empty>;
   }

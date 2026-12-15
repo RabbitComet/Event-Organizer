@@ -13,7 +13,7 @@ export default function ParticipantFormPage() {
   if (status === "loading") return <Loading />;
   if (status === "error") return <ErrorBox message={error} onRetry={reload} />;
 
-  const existing = isEdit ? participants.find((p) => p.id === Number(id)) : null;
+  const existing = isEdit ? participants.find((p) => p.id === id) : null;
   if (isEdit && !existing) {
     return <Empty title="Participant not found"><Link to="/participants">Back to participants</Link></Empty>;
   }

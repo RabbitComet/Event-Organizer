@@ -10,7 +10,7 @@ export default function EventDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { events, status, error, reload, updateParticipant, deleteParticipant, deleteEvent } = useData();
-  const { event, list, active, available, isFull } = useEventAvailability(Number(id));
+  const { event, list, active, available, isFull } = useEventAvailability(id);
   const [actionError, setActionError] = useState("");
 
   if (status === "loading") return <Loading text="Loading event…" />;

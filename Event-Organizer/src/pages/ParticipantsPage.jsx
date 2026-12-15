@@ -18,7 +18,7 @@ export default function ParticipantsPage() {
       participants
         .filter((p) => !q || p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q))
         .filter((p) => statusFilter === "all" || p.status === statusFilter)
-        .filter((p) => eventFilter === "all" || p.eventId === Number(eventFilter))
+        .filter((p) => eventFilter === "all" || p.eventId === eventFilter)
         .sort((a, b) => a.name.localeCompare(b.name)),
     [participants, q, statusFilter, eventFilter]
   );

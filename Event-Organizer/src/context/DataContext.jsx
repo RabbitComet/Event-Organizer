@@ -4,6 +4,10 @@ import { countActive } from "../utils/capacity.js";
 
 const DataContext = createContext(null);
 
+// json-server 0.x returns numeric ids, 1.x returns string ids: normalise to strings.
+const normEvent = (e) => ({ ...e, id: String(e.id) });
+const normParticipant = (p) => ({ ...p, id: String(p.id), eventId: String(p.eventId) });
+
 export function DataProvider({ children }) {
   const [events, setEvents] = useState([]);
   const [participants, setParticipants] = useState([]);
@@ -14,8 +18,8 @@ export function DataProvider({ children }) {
     setStatus("loading");
     try {
       const [e, p] = await Promise.all([api.list("events"), api.list("participants")]);
-      setEvents(e);
-      setParticipants(p);
+      setEvents(e.map(normEvent));
+      setParticipants(p.map(normParticipant));
       setStatus("ready");
     } catch (err) {
       setError(err.message);
@@ -37,7 +41,7 @@ export function DataProvider({ children }) {
   }
 
   async function addEvent(data) {
-    const created = await api.create("events", data);
+    const created = normEvent(await api.create("events", data));
     setEvents((list) => [...list, created]);
     return created;
   }
@@ -47,7 +51,7 @@ export function DataProvider({ children }) {
     if (data.capacity < active) {
       throw new Error(`Capacity cannot be below the ${active} active registrations.`);
     }
-    const updated = await api.update("events", id, data);
+    const updated = normEvent(await api.update("events", id, data));
     setEvents((list) => list.map((e) => (e.id === id ? updated : e)));
   }
 
@@ -61,7 +65,7 @@ export function DataProvider({ children }) {
 
   async function addParticipant(data) {
     if (data.status === "active") assertRoom(data.eventId);
-    const created = await api.create("participants", data);
+    const created = normParticipant(await api.create("participants", data));
     setParticipants((list) => [...list, created]);
   }
 
@@ -69,7 +73,7 @@ export function DataProvider({ children }) {
     const current = participants.find((p) => p.id === id);
     const merged = { ...current, ...changes };
     if (merged.status === "active") assertRoom(merged.eventId, id);
-    const updated = await api.update("participants", id, changes);
+    const updated = normParticipant(await api.update("participants", id, changes));
     setParticipants((list) => list.map((p) => (p.id === id ? updated : p)));
   }
 
