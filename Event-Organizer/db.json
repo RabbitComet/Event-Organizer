@@ -1,0 +1,22 @@
+{
+  "events": [
+    { "id": 1, "title": "React Workshop", "date": "2027-02-10", "location": "Room A101", "capacity": 10, "description": "Hands-on intro to React." },
+    { "id": 2, "title": "Hackathon Night", "date": "2027-03-05", "location": "Main Hall", "capacity": 3, "description": "Overnight coding event." },
+    { "id": 3, "title": "Career Fair", "date": "2027-04-20", "location": "Campus Square", "capacity": 50, "description": "Meet local companies." }
+  ],
+  "participants": [
+    { "id": 1, "name": "Anna Petrosyan", "email": "anna@example.com", "eventId": 1, "status": "active" },
+    { "id": 2, "name": "Armen Grigoryan", "email": "armen@example.com", "eventId": 1, "status": "active" },
+    { "id": 3, "name": "Mariam Hakobyan", "email": "mariam@example.com", "eventId": 1, "status": "active" },
+    { "id": 4, "name": "Davit Sargsyan", "email": "davit@example.com", "eventId": 1, "status": "active" },
+    { "id": 5, "name": "Lilit Avagyan", "email": "lilit@example.com", "eventId": 1, "status": "active" },
+    { "id": 6, "name": "Narek Mkrtchyan", "email": "narek@example.com", "eventId": 1, "status": "active" },
+    { "id": 7, "name": "Sona Karapetyan", "email": "sona@example.com", "eventId": 1, "status": "active" },
+    { "id": 8, "name": "Tigran Vardanyan", "email": "tigran@example.com", "eventId": 1, "status": "active" },
+    { "id": 9, "name": "Eva Harutyunyan", "email": "eva@example.com", "eventId": 1, "status": "cancelled" },
+    { "id": 10, "name": "Hayk Melkonyan", "email": "hayk@example.com", "eventId": 2, "status": "active" },
+    { "id": 11, "name": "Nare Ghazaryan", "email": "nare@example.com", "eventId": 2, "status": "active" },
+    { "id": 12, "name": "Arman Poghosyan", "email": "arman@example.com", "eventId": 2, "status": "active" },
+    { "id": 13, "name": "Gayane Baghdasaryan", "email": "gayane@example.com", "eventId": 3, "status": "active" }
+  ]
+}
